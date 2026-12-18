@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Harry Potter Character Directory
 
-## Getting Started
+WDD335 – Final Project  
+Chase Kiser | Laurus College
 
-First, run the development server:
+## Project Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The Harry Potter Character Directory is a responsive web application
+built using Next.js, React, Tailwind CSS, and Axios. The application
+retrieves live character information from the Harry Potter API and
+displays it through reusable character cards.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design Process
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+During Week 4, I reviewed the Harry Potter API to determine which
+character properties would provide the most useful information
+to users. I created a low-fidelity wireframe in Figma using character
+images, names, houses, genders, and species.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I then developed a high-fidelity prototype using a dark navy
+background, gold accents, and house-specific colors. I selected
+Cinzel for headings to complement the Harry Potter theme and
+Inter for supporting information to maintain readability.
 
-## Learn More
+Figma Auto Layout and reusable components helped establish
+consistent spacing, sizing, and alignment. I also created interactive
+component variants to demonstrate hover effects.
 
-To learn more about Next.js, take a look at the following resources:
+## Front-End Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+During Week 5, I translated my Figma prototype into a functional
+Next.js application using the App Router and Tailwind CSS.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses reusable React components to separate
+the layout, character presentation, and data management.
 
-## Deploy on Vercel
+- Header.jsx – Application branding
+- Footer.jsx – Footer and copyright information
+- Card.jsx – Individual character presentation
+- CardList.jsx – API requests, filtering, search, and pagination
+- page.js – Main character directory page
+- layout.js – Shared application structure and fonts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Axios retrieves character information from the live Harry Potter API.
+
+https://hp-api.onrender.com/api/characters
+
+The CardList component uses React's useEffect hook to retrieve
+the data and useState to manage character information, loading
+states, filters, and pagination.
+
+The filter() method narrows the results based on user selections.
+The slice() method controls pagination, and map() renders a
+reusable Card component for each character on the current page.
+
+## Features
+
+- Live API data using Axios
+- Reusable React components
+- Responsive Tailwind CSS grid
+- Character name search
+- Hogwarts house filtering
+- Gender filtering
+- Optional image-only filtering
+- Pagination with 12 characters per page
+- Color-coded Hogwarts houses
+- Animated hover effects
+- Loading and error handling
+- Missing image placeholders
+
+## Development Challenges
+
+One challenge was handling the large number of characters returned
+by the API. Many characters also lacked portrait images, which
+created a lengthy directory with repeated placeholders.
+
+I addressed this by implementing pagination and an optional
+image-only filter. This improved navigation while preserving access
+to the complete character dataset.
+
+Another challenge was maintaining the visual consistency of my
+Figma prototype across different screen sizes. Tailwind's responsive
+grid classes allowed the layout to adjust from three columns on
+desktop to two on tablets and one on mobile devices.
+
+## Technologies
+
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Axios
+- Figma
+- GitHub
+- Vercel
+
+## Local Installation
+
+    git clone https://github.com/cklaurus/harry-potter-cards.git
+    cd harry-potter-cards
+    npm install
+    npm run dev
+
+Open http://localhost:3000 in your browser.
+
+## Deployment
+
+The project uses GitHub for version control and Vercel for
+deployment. Updates pushed to the main branch trigger a new
+production deployment through Vercel.
+
+## Project Links
+
+- [Live Website](https://harry-potter-cards-one.vercel.app/)
+- [GitHub Repository](https://github.com/cklaurus/harry-potter-cards)
+- [Figma Design](https://www.figma.com/design/T3gajmClGoi7I9hfILRCUD/WDD335?node-id=3-32)
+- [Interactive Prototype](https://www.figma.com/proto/T3gajmClGoi7I9hfILRCUD/WDD335?node-id=3-33&p=f)
+- [Harry Potter API](https://hp-api.onrender.com/)
+
+## Author
+
+Chase Kiser  
+WDD335 – Laurus College
